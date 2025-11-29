@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Lista de Denúncias</h2>
+
+<table>
+    <tr>
+        <th>Empresa</th>
+        <th>Data</th>
+        <th>Status</th>
+        <th>Token</th>
+    </tr>
+
+    {% for d in denuncias %}
+    <tr>
+        <td>{{ d.empresa }}</td>
+        <td>{{ d.data_ocorrencia }}</td>
+        <td>{{ d.get_status_display }}</td>
+        <td>{{ d.token }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

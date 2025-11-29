@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<form method="post">
+    {% csrf_token %}
+<h2>Registrar Nova Denúncia</h2>
+    <div class="form-group" style="margin-bottom: 15px;">
+        <label for="{{ form.anonima.id_for_label }}" style="display: inline-flex; align-items: center; gap: 8px;">
+            <span>Anônima:</span>
+            {{ form.anonima }}
+        </label>
+    </div>
+
+    {% for field in form %}
+        {% if field.name != "anonima" %}
+            <p>{{ field.label_tag }} {{ field }}</p>
+        {% endif %}
+    {% endfor %}
+
+    <button type="submit">Enviar Denúncia</button>
+    <p class="info">Para denunciar anonimamente, pode manter Nome e E-mail vazios.</p>
+</form>
+
+{% endblock %}

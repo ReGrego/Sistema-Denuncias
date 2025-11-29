@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Detalhes da Denúncia</h2>
+
+<p><strong>Empresa:</strong> {{ denuncia.empresa }}</p>
+<p><strong>Descrição:</strong> {{ denuncia.descricao }}</p>
+<p><strong>Data da ocorrência:</strong> {{ denuncia.data_ocorrencia }}</p>
+<p><strong>Status:</strong> {{ denuncia.get_status_display }}</p>
+<p><strong>Registrada em:</strong> {{ denuncia.criado_em }}</p>
+
+<a class="btn" href="/denuncias/consultar/">Voltar</a>
+{% endblock %}

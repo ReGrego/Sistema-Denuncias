@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Consultar Denúncia</h2>
+
+<form method="post">
+    {% csrf_token %}
+    <label>Insira seu token:</label>
+    <input type="text" name="token" required>
+
+    <button type="submit">Consultar</button>
+</form>
+{% endblock %}
